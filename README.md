@@ -82,3 +82,9 @@ XDF-N2-Flash-Toolkit/
 
 - 本项目原创部分采用 **[CC BY-NC-SA 4.0](LICENSE)** 开源：允许自由修改与二次开发，但**必须声明原作者为 `JDCK380` 并保留本仓库链接，严禁用于任何盈利/商业用途**。
 - 内置联发科底层引擎 `engine/mtkclient` 源自 [bkerler/mtkclient](https://github.com/bkerler/mtkclient)，遵循其原始 **GPL-3.0** 协议。
+
+---
+
+## 🙏 特别致谢
+
+- 特别感谢 XDF-N1 刷机工具箱 **[Folralorwns/XDFBoom_Toolkit-R](https://github.com/Folralorwns/XDFBoom_Toolkit-R)** 的作者在本项目开发与探索过程中给予的宝贵启发和帮助！
