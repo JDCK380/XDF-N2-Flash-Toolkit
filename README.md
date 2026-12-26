@@ -1,7 +1,7 @@
 # XDF-N2 (G128N) Flash Toolkit / 新东方 N2 专用刷机工具箱
 
 [![Platform](https://img.shields.io/badge/Device-XDF--N2%20(G128N%20%2F%20MT6789)-blue)]()
-[![Release](https://img.shields.io/badge/Release-v1.0%20Zero--Dependency%20SFX-brightgreen)](https://github.com/JDCK380/XDF-N2-Flash-Toolkit/releases)
+[![Release](https://img.shields.io/badge/Release-v1.14514%20Zero--Dependency%20SFX-brightgreen)](https://github.com/JDCK380/XDF-N2-Flash-Toolkit/releases)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-orange)](LICENSE)
 
 面向 **新东方 XDF-N2（型号 G128N，联发科 MT6789 / MT8781V，UFS 存储）** 的一体化开源刷机、备份、第三方 GSI 移植、外设兼容修复与原厂还原回锁工具箱。
@@ -15,18 +15,25 @@
 ## 📦 下载方式
 
 ### 1. 小白开箱即用版（免装 .NET / 免装 Python / 免装 ADB！）
-- 前往右侧 **[Releases v1.0](https://github.com/JDCK380/XDF-N2-Flash-Toolkit/releases/tag/v1.0)** 下载自解压安装包 `XDF-N2-Flash-Toolkit-v1.0-win-x64-sfx.exe`（或从作者国内网盘下载）。
+- 前往右侧 **[Releases v1.14514](https://github.com/JDCK380/XDF-N2-Flash-Toolkit/releases/tag/v1.14514)** 下载自解压安装包 `XDF-N2-Flash-Toolkit-v1.14514-win-x64-sfx.exe`。
 - **双击自解压 EXE 选择目录解压即可**，已完整内置：
   - **.NET 10 单文件独立运行时**（免装 .NET）
   - **便携版 Python 3.12 + 全套依赖 (`pyserial / pyusb / pycryptodome / colorama / capstone / keystone / unicorn / libusb-1.0.dll`)**（免装 Python）
   - **ADB (`platform-tools`)**（免装 ADB）
+  - **全部修改好的刷机小镜像 (`imgs\replaced\`) 与全部外设/Root 模块 (`modules\`)**：含 KernelSU `boot_b`、禁用校验 `vbmeta_*`、KernelSU APK、Zygisk Next、Vector、磁吸键盘/笔修复模块，**无需再单独下载**！
   - 解压后双击 `Start_N2_Flash_Toolbox.cmd` 即可直接使用！
 
-### 2. 分区镜像与刷机包（网盘下载，不存于 Git 源码仓库）
-- **已修补打包好的 crDroid 10.13 (Android 14) `super_gsi.img`（含原厂驱动）**：
-  - 🔗 OneDrive：[super_gsi.img](https://1drv.ms/u/c/21ddab99bcce244a/IQBbxOJwlrE1S7Bu_ybyYEQJAV-SBJwIU_4fzV-rtn8tkpY?e=NehN5X)
-- **其他分区镜像（KernelSU `boot_b`、原厂还原镜像包、磁吸键盘/笔修复模块等）**：
-  - 📎 网盘链接稍后由作者补充（国内下载更快）。
+### 2. 大体积分区镜像（直接下载网盘里两个文件夹覆盖到 `imgs\` 即可！）
+> ⚠️ **刷机前强烈建议先打开工具箱首页高亮的「第一步：全量备份」，先备份你自己平板的 `super` 分区 + 57 个底层分区（除 `userdata` 外全量备份），完成后再刷机！**
+
+请从以下任一网盘下载分享中的两个文件夹，**直接覆盖到本工具包的 `imgs\` 文件夹下**（工具箱已默认自动读取 `imgs\` 下的 `super_gsi.img`、`imgs\replaced\` 与 `imgs\original\`）：
+
+- **百度网盘（其他镜像文件-imgs，含原厂镜像与修改好的 `super_gsi.img`）**：
+  - 🔗 链接：https://pan.baidu.com/s/11dnZVHTcMtAFv3msZVBI8w?pwd=zbgq （提取码：`zbgq`）
+- **夸克网盘（其他N2镜像文件-imgs，含原厂镜像与修改好的 `super_gsi.img`）**：
+  - 🔗 链接：https://pan.quark.cn/s/1b3c1a01deee （口令：`/~ebe73dGIbv~:/`）
+- **OneDrive 备用直链（已修补 crDroid 10.13 `super_gsi.img`）**：
+  - 🔗 [super_gsi.img](https://1drv.ms/u/c/21ddab99bcce244a/IQBbxOJwlrE1S7Bu_ybyYEQJAV-SBJwIU_4fzV-rtn8tkpY?e=NehN5X)
 
 ---
 

@@ -6,47 +6,68 @@
       <TextBlock Text="N2 一键刷机中心" Style="{StaticResource PageTitle}"/>
       <TextBlock Text="整合全部 XDF-N2 刷机 / 还原 / 回锁 / 备份 / 开机配置脚本 · 每步自动从关机插线开始等待" Style="{StaticResource MutedText}" Margin="0,4,0,14"/>
 
-      <!-- 4 Workflow Tabs -->
+      <!-- 4 Workflow Tabs (Ordered: Backup First -> Flash GSI -> Restore -> Post-Boot ADB) -->
       <Border Background="{DynamicResource SegTroughBg}" CornerRadius="10" Padding="3" HorizontalAlignment="Left" Margin="0,0,0,18">
         <StackPanel Orientation="Horizontal">
-          <RadioButton x:Name="SegGsi" Content="刷入 GSI (crDroid)" Style="{StaticResource SegPillBtn}" IsChecked="True" Checked="OnTab"/>
-          <RadioButton x:Name="SegRestore" Content="原厂还原 &amp; 回锁 BL" Style="{StaticResource SegPillBtn}" Checked="OnTab"/>
-          <RadioButton x:Name="SegBackup" Content="57 分区安全备份" Style="{StaticResource SegPillBtn}" Checked="OnTab"/>
-          <RadioButton x:Name="SegAdb" Content="开机后 ADB 配置" Style="{StaticResource SegPillBtn}" Checked="OnTab"/>
+          <RadioButton x:Name="SegBackup" Content="① 全量备份 (必做)" Style="{StaticResource SegPillBtn}" IsChecked="True" Checked="OnTab"/>
+          <RadioButton x:Name="SegGsi" Content="② 刷入 GSI (crDroid)" Style="{StaticResource SegPillBtn}" Checked="OnTab"/>
+          <RadioButton x:Name="SegRestore" Content="③ 原厂还原 &amp; 回锁 BL" Style="{StaticResource SegPillBtn}" Checked="OnTab"/>
+          <RadioButton x:Name="SegAdb" Content="④ 开机后 ADB 配置" Style="{StaticResource SegPillBtn}" Checked="OnTab"/>
         </StackPanel>
       </Border>
 
-      <!-- ================= TAB 0: Flash crDroid GSI ================= -->
-      <StackPanel x:Name="PanelGsi">
-        <Border Background="{DynamicResource SurfaceSubtle}" CornerRadius="12" Padding="18,14" Margin="0,0,0,12">
+      <!-- ================= TAB 0: Full Backup (FIRST & HIGHLIGHTED) ================= -->
+      <StackPanel x:Name="PanelBackup">
+        <Border Background="{DynamicResource TealSoftBg}" BorderBrush="{DynamicResource TealBrush}" BorderThickness="1.5"
+                CornerRadius="12" Padding="18,14" Margin="0,0,0,12">
           <StackPanel>
-            <Grid Margin="0,0,0,10">
-              <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-              <StackPanel>
-                <TextBlock Text="步骤 A（可选）：从下载好的 GSI 镜像打包 super_gsi.img" FontWeight="SemiBold" FontSize="13.5"/>
-                <TextBlock Text="将 crDroid/LineageOS GSI 与原厂 vendor_b 合并为 3.46 GiB super_gsi.img 并生成禁用校验 vbmeta。" Style="{StaticResource MutedText}" Margin="0,3,0,0"/>
-              </StackPanel>
-              <Button Grid.Column="1" Content="一键打包 GSI" Style="{StaticResource TealPillBtn}" VerticalAlignment="Center" Click="OnBuildGsiPackage"/>
-            </Grid>
-            <Grid>
+            <TextBlock Text="★ 第一步（刷机前强烈建议先做）：除 userdata 外全部全量备份（super + 57 底层分区）" FontWeight="Bold" FontSize="13.5" Margin="0,0,0,6"/>
+            <TextBlock Text="每台平板的 nvram / proinfo / seccfg 以及出厂 super 系统均为最可靠的自救依据。建议依次完成下方「① 备份自己的 super 分区」与「② 备份全部 57 个底层分区」，确保手里有完整原厂备份后再刷机！"
+                       Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+            <Grid Margin="0,0,0,12">
               <Grid.ColumnDefinitions><ColumnDefinition Width="95"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-              <TextBlock Text="GSI 输出目录:" VerticalAlignment="Center"/>
-              <TextBox x:Name="GsiOutDirBox" Grid.Column="1" Margin="0,0,8,0"/>
-              <Button Grid.Column="2" Content="选择目录" Style="{StaticResource ChipBtn}" Click="OnPickGsiDir"/>
+              <TextBlock Text="保存根目录:" VerticalAlignment="Center"/>
+              <TextBox x:Name="BackupRootBox" Grid.Column="1" Margin="0,0,8,0"/>
+              <Button Grid.Column="2" Content="选择目录" Style="{StaticResource ChipBtn}" Click="OnPickBackupDir"/>
             </Grid>
+            <WrapPanel>
+              <Button Content="① 备份自己的 super 分区 (~9 GiB)" Style="{StaticResource PrimaryPillBtn}" Margin="0,0,10,6" Click="OnBackupSuper"/>
+              <Button Content="② 备份全部 57 个底层分区（除 super/userdata）" Style="{StaticResource TealPillBtn}" Margin="0,0,10,6" Click="OnBackupAll57"/>
+              <Button Content="仅备份 7 个关键启动分区" Style="{StaticResource ChipBtn}" Margin="0,0,10,6" Click="OnBackupBootOnly"/>
+            </WrapPanel>
           </StackPanel>
         </Border>
 
+        <Border Background="{DynamicResource SurfaceSubtle}" CornerRadius="12" Padding="16,12">
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBlock Text="完成 57 个底层分区与 super 分区备份后，即可安全进入下一步刷入第三方 GSI 系统。"
+                       Style="{StaticResource MutedText}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0"/>
+            <Button Grid.Column="1" Content="下一步：前往刷入 GSI →" Style="{StaticResource TealPillBtn}" Click="OnNextToGsi"/>
+          </Grid>
+        </Border>
+      </StackPanel>
+
+      <!-- ================= TAB 1: Flash crDroid GSI ================= -->
+      <StackPanel x:Name="PanelGsi" Visibility="Collapsed">
         <Border Background="{DynamicResource SurfaceSubtle}" CornerRadius="12" Padding="18,14" Margin="0,0,0,12">
           <StackPanel>
-            <TextBlock Text="步骤 B：7 步自动分步刷入 crDroid 10.13 GSI（自动断点续刷 · 每步拔线关机再插线）" FontWeight="SemiBold" FontSize="13.5" Margin="0,0,0,10"/>
+            <TextBlock Text="步骤 A：7 步自动分步刷入 crDroid 10.13 GSI（自动断点续刷 · 每步拔线关机再插线）" FontWeight="SemiBold" FontSize="13.5" Margin="0,0,0,8"/>
+            <TextBlock Text="工具包已内置 imgs\replaced\ 下修改好的 KernelSU boot_b 与禁用校验 vbmeta；只需从网盘下载 imgs 文件夹覆盖到本工具包 imgs\（含 super_gsi.img），即可直接点击开始刷入！"
+                       Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+            <Grid Margin="0,0,0,8">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="95"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <TextBlock Text="镜像根目录:" VerticalAlignment="Center"/>
+              <TextBox x:Name="GsiOutDirBox" Grid.Column="1" Margin="0,0,8,0"/>
+              <Button Grid.Column="2" Content="选择目录" Style="{StaticResource ChipBtn}" Click="OnPickGsiDir"/>
+            </Grid>
             <Grid Margin="0,0,0,8">
               <Grid.ColumnDefinitions><ColumnDefinition Width="95"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
               <TextBlock Text="KernelSU boot:" VerticalAlignment="Center"/>
               <TextBox x:Name="GsiBootBox" Grid.Column="1" Margin="0,0,8,0"/>
               <Button Grid.Column="2" Content="选 boot_b" Style="{StaticResource ChipBtn}" Click="OnPickGsiBoot"/>
             </Grid>
-            <TextBlock x:Name="GsiCheckHint" Text="点击「开始分步刷入 GSI」后，将依次刷写：vbmeta_b → vbmeta_system_b → vbmeta_vendor_b → boot_b → super_gsi.img → 擦除 metadata → 擦除 userdata。"
+            <TextBlock x:Name="GsiCheckHint" Text="点击「开始 7 步刷入 GSI」后，将依次刷写：vbmeta_b → vbmeta_system_b → vbmeta_vendor_b → boot_b → super_gsi.img → 擦除 metadata → 擦除 userdata。"
                        Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,0,0,12"/>
             <WrapPanel>
               <Button Content="开始 7 步刷入 GSI" Style="{StaticResource PrimaryPillBtn}" Margin="0,0,10,6" Click="OnStartFlashGsi"/>
@@ -55,13 +76,24 @@
             </WrapPanel>
           </StackPanel>
         </Border>
+
+        <Border Background="{DynamicResource SurfaceSubtle}" CornerRadius="12" Padding="18,14" Margin="0,0,0,12">
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel>
+              <TextBlock Text="进阶（可选）：自行重新打包 super_gsi.img" FontWeight="SemiBold" FontSize="13"/>
+              <TextBlock Text="如已从网盘直接下载成品 super_gsi.img，请跳过此步。" Style="{StaticResource MutedText}" Margin="0,3,0,0"/>
+            </StackPanel>
+            <Button Grid.Column="1" Content="自行打包 GSI" Style="{StaticResource ChipBtn}" VerticalAlignment="Center" Click="OnBuildGsiPackage"/>
+          </Grid>
+        </Border>
       </StackPanel>
 
-      <!-- ================= TAB 1: Stock Restore & Relock ================= -->
+      <!-- ================= TAB 2: Stock Restore & Relock ================= -->
       <StackPanel x:Name="PanelRestore" Visibility="Collapsed">
         <Border Background="{DynamicResource SurfaceSubtle}" CornerRadius="12" Padding="18,14" Margin="0,0,0,12">
           <StackPanel>
-            <TextBlock Text="原厂 58 镜像还原包目录（含原厂 flags=0 vbmeta_*、原厂 boot_b 与 9.00 GiB super.img）" FontWeight="SemiBold" FontSize="13.5" Margin="0,0,0,10"/>
+            <TextBlock Text="原厂 58 镜像还原包目录（默认读取本工具包 imgs\original，含原厂 flags=0 vbmeta_*、原厂 boot_b 与 9.00 GiB super.img）" FontWeight="SemiBold" FontSize="13.5" Margin="0,0,0,10"/>
             <Grid Margin="0,0,0,10">
               <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
               <TextBox x:Name="RestoreDirBox" Margin="0,0,8,0"/>
@@ -88,27 +120,6 @@
             </WrapPanel>
             <TextBlock Text="警告：回锁 Bootloader 前必须 100% 确认设备内 boot_b、super、vbmeta_* 均为原厂未修改镜像，否则开机将触发 AVB 红屏拦截！"
                        Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,6,0,0"/>
-          </StackPanel>
-        </Border>
-      </StackPanel>
-
-      <!-- ================= TAB 2: Full Backup ================= -->
-      <StackPanel x:Name="PanelBackup" Visibility="Collapsed">
-        <Border Background="{DynamicResource SurfaceSubtle}" CornerRadius="12" Padding="18,14" Margin="0,0,0,12">
-          <StackPanel>
-            <TextBlock Text="全分区安全备份（除 super 与 userdata 外全部 57 个底层分区）" FontWeight="SemiBold" FontSize="13.5" Margin="0,0,0,6"/>
-            <TextBlock Text="单次 USB 直连 DA 一次性读出全部 57 个原厂底层分区（含 boot、vbmeta、nvram、nvdata、seccfg、persist、lk 等），并自动生成 SHA256SUMS.txt 与 manifest.json。"
-                       Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,0,0,12"/>
-            <Grid Margin="0,0,0,12">
-              <Grid.ColumnDefinitions><ColumnDefinition Width="95"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-              <TextBlock Text="保存根目录:" VerticalAlignment="Center"/>
-              <TextBox x:Name="BackupRootBox" Grid.Column="1" Margin="0,0,8,0"/>
-              <Button Grid.Column="2" Content="选择目录" Style="{StaticResource ChipBtn}" Click="OnPickBackupDir"/>
-            </Grid>
-            <WrapPanel>
-              <Button Content="一键备份全部 57 分区" Style="{StaticResource PrimaryPillBtn}" Margin="0,0,10,6" Click="OnBackupAll57"/>
-              <Button Content="仅备份关键启动分区 (boot_b/vbmeta_b/vendor_boot_b/dtbo_b)" Style="{StaticResource TealPillBtn}" Margin="0,0,10,6" Click="OnBackupBootOnly"/>
-            </WrapPanel>
           </StackPanel>
         </Border>
       </StackPanel>

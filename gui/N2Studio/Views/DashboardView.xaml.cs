@@ -87,10 +87,28 @@ namespace N2Studio.Views
         }
 
         private void OnTriggerOnly(object sender, RoutedEventArgs e) { _triggerOnly(); }
-        private void OnGoGsi(object sender, RoutedEventArgs e) { _goWorkflowTab(0); }
-        private void OnGoRestore(object sender, RoutedEventArgs e) { _goWorkflowTab(1); }
-        private void OnGoBackup(object sender, RoutedEventArgs e) { _goWorkflowTab(2); }
+        private void OnGoBackup(object sender, RoutedEventArgs e) { _goWorkflowTab(0); }
+        private void OnGoGsi(object sender, RoutedEventArgs e) { _goWorkflowTab(1); }
+        private void OnGoRestore(object sender, RoutedEventArgs e) { _goWorkflowTab(2); }
         private void OnGoAdb(object sender, RoutedEventArgs e) { _goWorkflowTab(3); }
+
+        private void OnQuickBackupSuper(object sender, RoutedEventArgs e)
+        {
+            string toolRoot = System.IO.Directory.GetParent(MtkCommandHelper.GuiDir)?.FullName ?? MtkCommandHelper.MtkRoot;
+            string outDir = System.IO.Path.Combine(toolRoot, "backups", "super_backup_" + DateTime.Now.ToString("yyyyMMdd_HHmmss"));
+            string outFile = System.IO.Path.Combine(outDir, "super.img");
+            if (MessageBox.Show(Window.GetWindow(this),
+                "即将备份您平板当前的原厂 super 分区（约 9.00 GiB，USB WinUSB 高速约需 4~6 分钟）。\n\n" +
+                "保存路径：\n" + outFile + "\n\n" +
+                "点击「是」后，请拔掉旧线、确认平板完全关机、不按任何按键插入 USB 线开始备份。",
+                "第一步：备份自己的 super 分区",
+                MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes) != MessageBoxResult.Yes)
+                return;
+            System.IO.Directory.CreateDirectory(outDir);
+            _log("即将备份自己的 super 分区 (9.00 GiB) → " + outFile, "info");
+            _runSingleBromTask(new List<string> { "r", "super", outFile }, "备份自己的 super 分区 (9.00 GiB)", true);
+        }
+
         private void OnQuickPrintGpt(object sender, RoutedEventArgs e) { _runSingleBromTask(new List<string> { "printgpt" }, "读取分区表 (GPT)", true); }
         private void OnQuickReset(object sender, RoutedEventArgs e) { _runSingleBromTask(new List<string> { "reset" }, "重启设备", true); }
     }

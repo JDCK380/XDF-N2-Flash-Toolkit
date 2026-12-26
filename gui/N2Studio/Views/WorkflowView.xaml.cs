@@ -47,9 +47,9 @@ namespace N2Studio.Views
 
         public void SetTab(int idx)
         {
-            if (idx == 0) SegGsi.IsChecked = true;
-            else if (idx == 1) SegRestore.IsChecked = true;
-            else if (idx == 2) SegBackup.IsChecked = true;
+            if (idx == 0) SegBackup.IsChecked = true;
+            else if (idx == 1) SegGsi.IsChecked = true;
+            else if (idx == 2) SegRestore.IsChecked = true;
             else SegAdb.IsChecked = true;
             OnTab(null, null);
         }
@@ -57,37 +57,49 @@ namespace N2Studio.Views
         private void OnTab(object s, RoutedEventArgs e)
         {
             if (!_ready) return;
+            PanelBackup.Visibility = SegBackup.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
             PanelGsi.Visibility = SegGsi.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
             PanelRestore.Visibility = SegRestore.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-            PanelBackup.Visibility = SegBackup.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
             PanelAdb.Visibility = SegAdb.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        private void OnNextToGsi(object s, RoutedEventArgs e) { SetTab(1); }
+
+        private static string GetToolRoot()
+        {
+            string parent = Directory.GetParent(MtkCommandHelper.GuiDir)?.FullName;
+            if (!string.IsNullOrEmpty(parent) && (Directory.Exists(Path.Combine(parent, "imgs")) || Directory.Exists(Path.Combine(parent, "modules"))))
+                return parent;
+            return MtkCommandHelper.MtkRoot;
         }
 
         private void AutoDetectPaths()
         {
+            string toolRoot = GetToolRoot();
+            string imgsDir = Path.Combine(toolRoot, "imgs");
+
             string gsiDir = MtkCommandHelper.FindExistingPath(
+                imgsDir,
                 Path.Combine(MtkCommandHelper.MtkRoot, "gsi_out"),
-                Path.Combine(MtkCommandHelper.GuiDir, "gsi_out"),
-                @"D:\XDF-N2\mtkclient\gsi_out");
-            GsiOutDirBox.Text = string.IsNullOrEmpty(gsiDir) ? Path.Combine(MtkCommandHelper.MtkRoot, "gsi_out") : gsiDir;
+                Path.Combine(MtkCommandHelper.GuiDir, "gsi_out"));
+            GsiOutDirBox.Text = string.IsNullOrEmpty(gsiDir) ? imgsDir : gsiDir;
 
             string bootImg = MtkCommandHelper.FindExistingPath(
-                Path.Combine(MtkCommandHelper.GuiDir, "modules", "boot_b_kernelsu_v3.3.2_lkm_android12-5.10_adbd_usb.img"),
-                @"D:\XDF-N2\kernel_su\boot_b_kernelsu_v3.3.2_lkm_android12-5.10_adbd_usb.img");
+                Path.Combine(imgsDir, "replaced", "boot_b_kernelsu_v3.3.2_lkm_android12-5.10_adbd_usb.img"),
+                Path.Combine(toolRoot, "modules", "boot_b_kernelsu_v3.3.2_lkm_android12-5.10_adbd_usb.img"),
+                Path.Combine(MtkCommandHelper.GuiDir, "modules", "boot_b_kernelsu_v3.3.2_lkm_android12-5.10_adbd_usb.img"));
             GsiBootBox.Text = bootImg;
 
             string restoreDir = MtkCommandHelper.FindExistingPath(
-                Path.Combine(MtkCommandHelper.MtkRoot, "backups", "all_except_super_userdata_20261227_022431"),
-                @"D:\XDF-N2\mtkclient\backups\all_except_super_userdata_20261227_022431");
-            RestoreDirBox.Text = restoreDir;
+                Path.Combine(imgsDir, "original"),
+                Path.Combine(MtkCommandHelper.MtkRoot, "backups", "all_except_super_userdata_20261227_022431"));
+            RestoreDirBox.Text = string.IsNullOrEmpty(restoreDir) ? Path.Combine(imgsDir, "original") : restoreDir;
 
-            string bRoot = Path.Combine(MtkCommandHelper.MtkRoot, "backups");
-            BackupRootBox.Text = bRoot;
+            BackupRootBox.Text = Path.Combine(toolRoot, "backups");
 
             string accZip = MtkCommandHelper.FindExistingPath(
-                Path.Combine(MtkCommandHelper.GuiDir, "modules", "XDF-N2-Accessories-Fix-v1.3.zip"),
-                Path.Combine(Directory.GetParent(MtkCommandHelper.GuiDir)?.FullName ?? "", "modules", "XDF-N2-Accessories-Fix-v1.3.zip"),
-                @"D:\XDF-N2\kernel_su\XDF-N2-Accessories-Fix-v1.3.zip");
+                Path.Combine(toolRoot, "modules", "XDF-N2-Accessories-Fix-v1.3.zip"),
+                Path.Combine(MtkCommandHelper.GuiDir, "modules", "XDF-N2-Accessories-Fix-v1.3.zip"));
             AccZipBox.Text = accZip;
         }
 
@@ -121,21 +133,38 @@ namespace N2Studio.Views
         private void StartFlashGsi(bool skipBoot)
         {
             string gsiDir = (GsiOutDirBox.Text ?? "").Trim();
+            string toolRoot = GetToolRoot();
+            string defaultReplaced = Path.Combine(toolRoot, "imgs", "replaced");
             string bootImg = (GsiBootBox.Text ?? "").Trim();
-            string vbB = Path.Combine(gsiDir, "vbmeta_b_disabled.img");
-            string vbSys = Path.Combine(gsiDir, "vbmeta_system_b_disabled.img");
-            string vbVen = Path.Combine(gsiDir, "vbmeta_vendor_b_disabled.img");
-            string superImg = Path.Combine(gsiDir, "super_gsi.img");
+
+            string vbB = MtkCommandHelper.FindExistingPath(
+                Path.Combine(gsiDir, "replaced", "vbmeta_b_disabled.img"),
+                Path.Combine(gsiDir, "vbmeta_b_disabled.img"),
+                Path.Combine(defaultReplaced, "vbmeta_b_disabled.img"));
+            string vbSys = MtkCommandHelper.FindExistingPath(
+                Path.Combine(gsiDir, "replaced", "vbmeta_system_b_disabled.img"),
+                Path.Combine(gsiDir, "vbmeta_system_b_disabled.img"),
+                Path.Combine(defaultReplaced, "vbmeta_system_b_disabled.img"));
+            string vbVen = MtkCommandHelper.FindExistingPath(
+                Path.Combine(gsiDir, "replaced", "vbmeta_vendor_b_disabled.img"),
+                Path.Combine(gsiDir, "vbmeta_vendor_b_disabled.img"),
+                Path.Combine(defaultReplaced, "vbmeta_vendor_b_disabled.img"));
+            string superImg = MtkCommandHelper.FindExistingPath(
+                Path.Combine(gsiDir, "super_gsi.img"),
+                Path.Combine(gsiDir, "replaced", "super_gsi.img"),
+                Path.Combine(gsiDir, "gsi", "super_gsi.img"),
+                Path.Combine(toolRoot, "imgs", "super_gsi.img"),
+                Path.Combine(toolRoot, "imgs", "replaced", "super_gsi.img"));
 
             List<string> missing = new List<string>();
-            if (!File.Exists(vbB)) missing.Add(vbB);
-            if (!File.Exists(vbSys)) missing.Add(vbSys);
-            if (!File.Exists(vbVen)) missing.Add(vbVen);
+            if (string.IsNullOrEmpty(vbB)) missing.Add(Path.Combine(gsiDir, "replaced", "vbmeta_b_disabled.img"));
+            if (string.IsNullOrEmpty(vbSys)) missing.Add(Path.Combine(gsiDir, "replaced", "vbmeta_system_b_disabled.img"));
+            if (string.IsNullOrEmpty(vbVen)) missing.Add(Path.Combine(gsiDir, "replaced", "vbmeta_vendor_b_disabled.img"));
             if (!skipBoot && !File.Exists(bootImg)) missing.Add(string.IsNullOrEmpty(bootImg) ? "boot_b.img (未选择)" : bootImg);
-            if (!File.Exists(superImg)) missing.Add(superImg);
+            if (string.IsNullOrEmpty(superImg)) missing.Add(Path.Combine(gsiDir, "super_gsi.img") + "（请从网盘下载 imgs 文件夹覆盖至工具包 imgs 目录）");
             if (missing.Count > 0)
             {
-                MessageBox.Show(Window.GetWindow(this), "以下镜像文件缺失，请先检查目录或执行一键打包：\n\n" + string.Join("\n", missing), "文件缺失", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Window.GetWindow(this), "以下镜像文件缺失，请先从网盘下载 imgs 文件夹覆盖到本工具包 imgs\\ 目录：\n\n" + string.Join("\n", missing), "文件缺失", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
@@ -305,11 +334,29 @@ namespace N2Studio.Views
                 _runSingleBromTask(new List<string> { "da", "vbmeta", "3" }, "关闭 VBMeta 校验", true);
         }
 
-        // ==================== TAB 2: Backup ====================
+        // ==================== TAB 0: Backup ====================
         private void OnPickBackupDir(object s, RoutedEventArgs e)
         {
             OpenFolderDialog dlg = new OpenFolderDialog { Title = "选择备份保存根目录" };
             if (dlg.ShowDialog() == true) BackupRootBox.Text = dlg.FolderName;
+        }
+
+        private void OnBackupSuper(object s, RoutedEventArgs e)
+        {
+            string bRoot = (BackupRootBox.Text ?? "").Trim();
+            if (string.IsNullOrWhiteSpace(bRoot)) bRoot = Path.Combine(GetToolRoot(), "backups");
+            string outDir = Path.Combine(bRoot, "super_backup_" + DateTime.Now.ToString("yyyyMMdd_HHmmss"));
+            string outFile = Path.Combine(outDir, "super.img");
+            if (MessageBox.Show(Window.GetWindow(this),
+                "即将备份您平板当前的原厂 super 分区（约 9.00 GiB，USB WinUSB 高速约需 4~6 分钟）。\n\n" +
+                "保存路径：\n" + outFile + "\n\n" +
+                "点击「是」后，请拔掉旧线、确认平板完全关机、不按任何按键插入 USB 线开始备份。",
+                "备份自己的 super 分区",
+                MessageBoxButton.YesNo, MessageBoxImage.Information, MessageBoxResult.Yes) != MessageBoxResult.Yes)
+                return;
+            Directory.CreateDirectory(outDir);
+            _log("即将备份自己的 super 分区 (9.00 GiB) → " + outFile, "info");
+            _runSingleBromTask(new List<string> { "r", "super", outFile }, "备份自己的 super 分区 (9.00 GiB)", true);
         }
 
         private void OnBackupAll57(object s, RoutedEventArgs e)

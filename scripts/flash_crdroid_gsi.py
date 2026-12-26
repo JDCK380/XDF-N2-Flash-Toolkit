@@ -27,18 +27,32 @@ import time
 from pathlib import Path
 from typing import Dict, List, Optional
 
-MTK_ROOT = Path(__file__).resolve().parent
-GSI_OUT = MTK_ROOT / "gsi_out"
+SCRIPT_DIR = Path(__file__).resolve().parent
+TOOL_ROOT = SCRIPT_DIR.parent if (SCRIPT_DIR.parent / "engine" / "mtk.py").is_file() else SCRIPT_DIR
+MTK_ROOT = TOOL_ROOT / "engine" if (TOOL_ROOT / "engine" / "mtk.py").is_file() else TOOL_ROOT
+IMGS_DIR = TOOL_ROOT / "imgs"
+REPLACED_DIR = IMGS_DIR / "replaced"
+GSI_OUT = IMGS_DIR if IMGS_DIR.is_dir() else (MTK_ROOT / "gsi_out")
 PROGRESS_FILE = GSI_OUT / "flash_progress.json"
-BOOT_IMG = Path(r"D:\XDF-N2\kernel_su\boot_b_kernelsu_v3.3.2_lkm_android12-5.10_adbd_usb.img")
-TRIGGER_SCRIPT = MTK_ROOT / "GUI" / "v1.0" / "tools" / "N2_BROM_Trigger" / "N2_brom_trigger.py"
+BOOT_IMG = REPLACED_DIR / "boot_b_kernelsu_v3.3.2_lkm_android12-5.10_adbd_usb.img"
+if not BOOT_IMG.is_file():
+    BOOT_IMG = TOOL_ROOT / "modules" / "boot_b_kernelsu_v3.3.2_lkm_android12-5.10_adbd_usb.img"
+TRIGGER_SCRIPT = TOOL_ROOT / "gui" / "tools" / "N2_BROM_Trigger" / "N2_brom_trigger.py"
+if not TRIGGER_SCRIPT.is_file():
+    TRIGGER_SCRIPT = MTK_ROOT / "GUI" / "v1.0" / "tools" / "N2_BROM_Trigger" / "N2_brom_trigger.py"
+
+SUPER_GSI_IMG = GSI_OUT / "super_gsi.img"
+if not SUPER_GSI_IMG.is_file() and (REPLACED_DIR / "super_gsi.img").is_file():
+    SUPER_GSI_IMG = REPLACED_DIR / "super_gsi.img"
+
+VBMETA_DIR = REPLACED_DIR if (REPLACED_DIR / "vbmeta_b_disabled.img").is_file() else GSI_OUT
 
 STEPS = [
-    ("vbmeta_b", "w", "vbmeta_b", str(GSI_OUT / "vbmeta_b_disabled.img"), "刷入禁用校验的 vbmeta_b (64 KiB)"),
-    ("vbmeta_system_b", "w", "vbmeta_system_b", str(GSI_OUT / "vbmeta_system_b_disabled.img"), "刷入禁用校验的 vbmeta_system_b (64 KiB)"),
-    ("vbmeta_vendor_b", "w", "vbmeta_vendor_b", str(GSI_OUT / "vbmeta_vendor_b_disabled.img"), "刷入禁用校验的 vbmeta_vendor_b (64 KiB)"),
+    ("vbmeta_b", "w", "vbmeta_b", str(VBMETA_DIR / "vbmeta_b_disabled.img"), "刷入禁用校验的 vbmeta_b (64 KiB)"),
+    ("vbmeta_system_b", "w", "vbmeta_system_b", str(VBMETA_DIR / "vbmeta_system_b_disabled.img"), "刷入禁用校验的 vbmeta_system_b (64 KiB)"),
+    ("vbmeta_vendor_b", "w", "vbmeta_vendor_b", str(VBMETA_DIR / "vbmeta_vendor_b_disabled.img"), "刷入禁用校验的 vbmeta_vendor_b (64 KiB)"),
     ("boot_b", "w", "boot_b", str(BOOT_IMG), "刷入 KernelSU v3.3.2 + ADB boot_b (64 MiB)"),
-    ("super", "w", "super", str(GSI_OUT / "super_gsi.img"), "刷入 crDroid 10.13 + 原厂驱动 super_gsi.img (3.46 GiB)"),
+    ("super", "w", "super", str(SUPER_GSI_IMG), "刷入 crDroid 10.13 + 原厂驱动 super_gsi.img (3.46 GiB)"),
     ("metadata", "e", "metadata", "", "擦除 metadata（清除旧加密密钥与快照状态）"),
     ("userdata", "e", "userdata", "", "擦除 userdata（清除旧数据与新东方 MDM 限制）"),
 ]

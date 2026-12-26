@@ -22,9 +22,25 @@
         </Border>
       </Grid>
 
+      <!-- Highlighted Step 1: Mandatory Full Backup Guide -->
+      <Border Background="{DynamicResource TealSoftBg}" BorderBrush="{DynamicResource TealBrush}" BorderThickness="1.5"
+              CornerRadius="14" Padding="18,15" Margin="0,0,0,14">
+        <StackPanel>
+          <TextBlock Text="★ 第一步（强烈建议先做）：全量备份原厂分区（除 userdata 外全部 57 分区 + super 分区）"
+                     FontWeight="Bold" FontSize="14"/>
+          <TextBlock Text="刷机前请务必先备份您自己平板的原厂分区，尤其是 9.00 GiB 的 super 分区以及 57 个底层分区（含机身专属 nvram / proinfo / seccfg 等）。完成后再进行下一步刷机，可确保随时安全还原！"
+                     Style="{StaticResource MutedText}" FontSize="12" Margin="0,5,0,12" TextWrapping="Wrap"/>
+          <WrapPanel>
+            <Button Content="① 先备份自己的 super 分区 (~9 GiB)" Style="{StaticResource PrimaryPillBtn}" Margin="0,0,10,4" Click="OnQuickBackupSuper"/>
+            <Button Content="② 备份全部 57 个底层分区（除 super/userdata）" Style="{StaticResource TealPillBtn}" Margin="0,0,10,4" Click="OnGoBackup"/>
+            <Button Content="已完成备份，前往下一步刷机 →" Style="{StaticResource ChipBtn}" Margin="0,0,0,4" Click="OnGoGsi"/>
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
       <!-- Disclaimer Notice Strip -->
       <Border Background="{DynamicResource WarnSoftBg}" BorderBrush="{DynamicResource WarnBrush}" BorderThickness="1"
-              CornerRadius="12" Padding="16,12" Margin="0,0,0,16">
+              CornerRadius="12" Padding="16,11" Margin="0,0,0,16">
         <Grid>
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
@@ -32,7 +48,7 @@
           </Grid.ColumnDefinitions>
           <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
             <TextBlock Text="免责声明与安全提示" FontWeight="SemiBold" FontSize="13"/>
-            <TextBlock Text="仅限 XDF-N2 (G128N) 个人设备学习与自救使用；刷机与回锁均存在变砖及数据丢失风险，请先备份 57 个底层分区。所有 BROM/DA 操作均严格遵循「单次任务一插线」流程。"
+            <TextBlock Text="仅限 XDF-N2 (G128N) 个人设备学习与自救使用；所有 BROM/DA 操作均严格遵循「单次任务一插线」流程。本项目采用 CC BY-NC-SA 4.0 开源（须署名 JDCK380，严禁商用盈利）。"
                        Style="{StaticResource MutedText}" FontSize="11.5" Margin="0,3,0,0" TextWrapping="Wrap"/>
           </StackPanel>
           <Button Grid.Column="1" Content="查看免责声明" Style="{StaticResource ChipBtn}" VerticalAlignment="Center" Click="OnViewDisclaimer"/>
@@ -95,27 +111,27 @@
       <!-- Core N2 Workflows Quick Cards -->
       <TextBlock Text="核心功能入口" FontSize="13.5" FontWeight="SemiBold" Margin="0,0,0,12"/>
       <UniformGrid Columns="3" Margin="0,0,0,14">
-        <Button Click="OnGoGsi" Margin="0,0,10,10" Padding="18,16" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
-          <StackPanel>
-            <Path Data="{StaticResource IconFlash}" Stroke="{DynamicResource TealBrush}" StrokeThickness="1.7" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Left" Margin="0,0,0,10"/>
-            <TextBlock Text="刷入 crDroid 10.13 GSI" FontWeight="SemiBold" FontSize="13.5"/>
-            <TextBlock Text="打包 + 7 步自动分步刷机（断点续刷）" Style="{StaticResource MutedText}" FontSize="11.5" Margin="0,4,0,0"/>
-          </StackPanel>
-        </Button>
-
-        <Button Click="OnGoRestore" Margin="5,0,5,10" Padding="18,16" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
-          <StackPanel>
-            <Path Data="{StaticResource IconShield}" Stroke="{DynamicResource WarnBrush}" StrokeThickness="1.7" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Left" Margin="0,0,0,10"/>
-            <TextBlock Text="原厂还原 &amp; 回锁 BL" FontWeight="SemiBold" FontSize="13.5"/>
-            <TextBlock Text="AVB 预检 + 58 镜像还原 + seccfg lock" Style="{StaticResource MutedText}" FontSize="11.5" Margin="0,4,0,0"/>
-          </StackPanel>
-        </Button>
-
-        <Button Click="OnGoBackup" Margin="10,0,0,10" Padding="18,16" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+        <Button Click="OnGoBackup" Margin="0,0,10,10" Padding="18,16" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
           <StackPanel>
             <Path Data="{StaticResource IconBackup}" Stroke="{DynamicResource TealBrush}" StrokeThickness="1.7" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Left" Margin="0,0,0,10"/>
-            <TextBlock Text="57 分区安全备份" FontWeight="SemiBold" FontSize="13.5"/>
-            <TextBlock Text="除 super/userdata 外全部分区 + 校验" Style="{StaticResource MutedText}" FontSize="11.5" Margin="0,4,0,0"/>
+            <TextBlock Text="① 全量备份 (57分区 + super)" FontWeight="SemiBold" FontSize="13.5"/>
+            <TextBlock Text="除 userdata 外全量保命备份（刷机前必做）" Style="{StaticResource MutedText}" FontSize="11.5" Margin="0,4,0,0"/>
+          </StackPanel>
+        </Button>
+
+        <Button Click="OnGoGsi" Margin="5,0,5,10" Padding="18,16" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+          <StackPanel>
+            <Path Data="{StaticResource IconFlash}" Stroke="{DynamicResource TealBrush}" StrokeThickness="1.7" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Left" Margin="0,0,0,10"/>
+            <TextBlock Text="② 刷入 crDroid 10.13 GSI" FontWeight="SemiBold" FontSize="13.5"/>
+            <TextBlock Text="默认读取 imgs\ 目录，7 步自动分步刷机" Style="{StaticResource MutedText}" FontSize="11.5" Margin="0,4,0,0"/>
+          </StackPanel>
+        </Button>
+
+        <Button Click="OnGoRestore" Margin="10,0,0,10" Padding="18,16" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+          <StackPanel>
+            <Path Data="{StaticResource IconShield}" Stroke="{DynamicResource WarnBrush}" StrokeThickness="1.7" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Left" Margin="0,0,0,10"/>
+            <TextBlock Text="③ 原厂还原 &amp; 回锁 BL" FontWeight="SemiBold" FontSize="13.5"/>
+            <TextBlock Text="AVB 预检 + 原厂镜像还原 + seccfg lock" Style="{StaticResource MutedText}" FontSize="11.5" Margin="0,4,0,0"/>
           </StackPanel>
         </Button>
 
