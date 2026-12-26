@@ -1,0 +1,356 @@
+[
+    {
+        "name":  "misc",
+        "sector":  8,
+        "sectors":  128,
+        "size":  524288
+    },
+    {
+        "name":  "para",
+        "sector":  136,
+        "sectors":  128,
+        "size":  524288
+    },
+    {
+        "name":  "expdb",
+        "sector":  264,
+        "sectors":  32768,
+        "size":  134217728
+    },
+    {
+        "name":  "frp",
+        "sector":  33032,
+        "sectors":  256,
+        "size":  1048576
+    },
+    {
+        "name":  "nvcfg",
+        "sector":  33288,
+        "sectors":  8192,
+        "size":  33554432
+    },
+    {
+        "name":  "nvdata",
+        "sector":  41480,
+        "sectors":  16384,
+        "size":  67108864
+    },
+    {
+        "name":  "vbmeta_a",
+        "sector":  57864,
+        "sectors":  2048,
+        "size":  8388608
+    },
+    {
+        "name":  "vbmeta_system_a",
+        "sector":  59912,
+        "sectors":  2048,
+        "size":  8388608
+    },
+    {
+        "name":  "vbmeta_vendor_a",
+        "sector":  61960,
+        "sectors":  2048,
+        "size":  8388608
+    },
+    {
+        "name":  "vbmeta_b",
+        "sector":  64008,
+        "sectors":  2048,
+        "size":  8388608
+    },
+    {
+        "name":  "vbmeta_system_b",
+        "sector":  66056,
+        "sectors":  2048,
+        "size":  8388608
+    },
+    {
+        "name":  "vbmeta_vendor_b",
+        "sector":  68104,
+        "sectors":  2048,
+        "size":  8388608
+    },
+    {
+        "name":  "metadata",
+        "sector":  70152,
+        "sectors":  9720,
+        "size":  39813120
+    },
+    {
+        "name":  "protect1",
+        "sector":  79872,
+        "sectors":  2048,
+        "size":  8388608
+    },
+    {
+        "name":  "protect2",
+        "sector":  81920,
+        "sectors":  2048,
+        "size":  8388608
+    },
+    {
+        "name":  "seccfg",
+        "sector":  83968,
+        "sectors":  2048,
+        "size":  8388608
+    },
+    {
+        "name":  "otp",
+        "sector":  86016,
+        "sectors":  11008,
+        "size":  45088768
+    },
+    {
+        "name":  "spmfw_a",
+        "sector":  97024,
+        "sectors":  256,
+        "size":  1048576
+    },
+    {
+        "name":  "pi_img_a",
+        "sector":  97280,
+        "sectors":  256,
+        "size":  1048576
+    },
+    {
+        "name":  "dpm_a",
+        "sector":  97536,
+        "sectors":  1024,
+        "size":  4194304
+    },
+    {
+        "name":  "scp_a",
+        "sector":  98560,
+        "sectors":  1536,
+        "size":  6291456
+    },
+    {
+        "name":  "sspm_a",
+        "sector":  100096,
+        "sectors":  256,
+        "size":  1048576
+    },
+    {
+        "name":  "mcupm_a",
+        "sector":  100352,
+        "sectors":  256,
+        "size":  1048576
+    },
+    {
+        "name":  "gz_a",
+        "sector":  100608,
+        "sectors":  8192,
+        "size":  33554432
+    },
+    {
+        "name":  "lk_a",
+        "sector":  108800,
+        "sectors":  1024,
+        "size":  4194304
+    },
+    {
+        "name":  "boot_a",
+        "sector":  109824,
+        "sectors":  16384,
+        "size":  67108864
+    },
+    {
+        "name":  "vendor_boot_a",
+        "sector":  126208,
+        "sectors":  16384,
+        "size":  67108864
+    },
+    {
+        "name":  "init_boot_a",
+        "sector":  142592,
+        "sectors":  2048,
+        "size":  8388608
+    },
+    {
+        "name":  "dtbo_a",
+        "sector":  144640,
+        "sectors":  2048,
+        "size":  8388608
+    },
+    {
+        "name":  "tee_a",
+        "sector":  146688,
+        "sectors":  1280,
+        "size":  5242880
+    },
+    {
+        "name":  "sec1",
+        "sector":  147968,
+        "sectors":  512,
+        "size":  2097152
+    },
+    {
+        "name":  "proinfo",
+        "sector":  148480,
+        "sectors":  768,
+        "size":  3145728
+    },
+    {
+        "name":  "efuse",
+        "sector":  149248,
+        "sectors":  128,
+        "size":  524288
+    },
+    {
+        "name":  "nvram",
+        "sector":  149376,
+        "sectors":  16384,
+        "size":  67108864
+    },
+    {
+        "name":  "boot_para",
+        "sector":  165760,
+        "sectors":  256,
+        "size":  1048576
+    },
+    {
+        "name":  "dram_para",
+        "sector":  166016,
+        "sectors":  6400,
+        "size":  26214400
+    },
+    {
+        "name":  "connsys_bt_a",
+        "sector":  172416,
+        "sectors":  2048,
+        "size":  8388608
+    },
+    {
+        "name":  "connsys_wifi_a",
+        "sector":  174464,
+        "sectors":  2048,
+        "size":  8388608
+    },
+    {
+        "name":  "connsys_gnss_a",
+        "sector":  176512,
+        "sectors":  2048,
+        "size":  8388608
+    },
+    {
+        "name":  "logo",
+        "sector":  178560,
+        "sectors":  6144,
+        "size":  25165824
+    },
+    {
+        "name":  "spmfw_b",
+        "sector":  184704,
+        "sectors":  256,
+        "size":  1048576
+    },
+    {
+        "name":  "pi_img_b",
+        "sector":  184960,
+        "sectors":  256,
+        "size":  1048576
+    },
+    {
+        "name":  "dpm_b",
+        "sector":  185216,
+        "sectors":  1024,
+        "size":  4194304
+    },
+    {
+        "name":  "scp_b",
+        "sector":  186240,
+        "sectors":  1536,
+        "size":  6291456
+    },
+    {
+        "name":  "sspm_b",
+        "sector":  187776,
+        "sectors":  256,
+        "size":  1048576
+    },
+    {
+        "name":  "mcupm_b",
+        "sector":  188032,
+        "sectors":  256,
+        "size":  1048576
+    },
+    {
+        "name":  "gz_b",
+        "sector":  188288,
+        "sectors":  8192,
+        "size":  33554432
+    },
+    {
+        "name":  "lk_b",
+        "sector":  196480,
+        "sectors":  1024,
+        "size":  4194304
+    },
+    {
+        "name":  "boot_b",
+        "sector":  197504,
+        "sectors":  16384,
+        "size":  67108864
+    },
+    {
+        "name":  "vendor_boot_b",
+        "sector":  213888,
+        "sectors":  16384,
+        "size":  67108864
+    },
+    {
+        "name":  "init_boot_b",
+        "sector":  230272,
+        "sectors":  2048,
+        "size":  8388608
+    },
+    {
+        "name":  "connsys_bt_b",
+        "sector":  232320,
+        "sectors":  2048,
+        "size":  8388608
+    },
+    {
+        "name":  "connsys_wifi_b",
+        "sector":  234368,
+        "sectors":  2048,
+        "size":  8388608
+    },
+    {
+        "name":  "connsys_gnss_b",
+        "sector":  236416,
+        "sectors":  2048,
+        "size":  8388608
+    },
+    {
+        "name":  "dtbo_b",
+        "sector":  238464,
+        "sectors":  2048,
+        "size":  8388608
+    },
+    {
+        "name":  "tee_b",
+        "sector":  240512,
+        "sectors":  3200,
+        "size":  13107200
+    },
+    {
+        "name":  "super",
+        "sector":  243712,
+        "sectors":  2359296,
+        "size":  9663676416
+    },
+    {
+        "name":  "userdata",
+        "sector":  2603008,
+        "sectors":  59873272,
+        "size":  245240922112
+    },
+    {
+        "name":  "flashinfo",
+        "sector":  62476280,
+        "sectors":  4096,
+        "size":  16777216
+    }
+]

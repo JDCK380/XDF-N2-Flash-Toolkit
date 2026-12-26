@@ -1,0 +1,61 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Deep iOS 26 Dark Liquid Glass -->
+  <SolidColorBrush x:Key="SidebarBg" Color="#C2111822"/>
+  <SolidColorBrush x:Key="SheetBg" Color="#EC17202C"/>
+  <SolidColorBrush x:Key="CardBg" Color="#FF1E2836"/>
+  <SolidColorBrush x:Key="SurfaceSubtle" Color="#FF222E3E"/>
+  <SolidColorBrush x:Key="ControlBg" Color="#FF1A2330"/>
+  <SolidColorBrush x:Key="ControlHover" Color="#FF2A384B"/>
+  <SolidColorBrush x:Key="NavActiveBg" Color="#FF263344"/>
+  <SolidColorBrush x:Key="NavHoverBg" Color="#18FFFFFF"/>
+  <SolidColorBrush x:Key="BorderHairline" Color="#24FFFFFF"/>
+  <SolidColorBrush x:Key="BorderStrong" Color="#3CFFFFFF"/>
+  <LinearGradientBrush x:Key="BorderSpecular" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#60FFFFFF" Offset="0.0"/>
+    <GradientStop Color="#20FFFFFF" Offset="0.5"/>
+    <GradientStop Color="#4414B8A6" Offset="1.0"/>
+  </LinearGradientBrush>
+
+  <SolidColorBrush x:Key="TextPrimary" Color="#FFF1F5F9"/>
+  <SolidColorBrush x:Key="TextSecondary" Color="#FFA8B6C8"/>
+  <SolidColorBrush x:Key="TextMuted" Color="#FF7A8B9F"/>
+
+  <SolidColorBrush x:Key="AccentBrush" Color="#FF0A84FF"/>
+  <SolidColorBrush x:Key="AccentHover" Color="#FF389BFF"/>
+  <SolidColorBrush x:Key="AccentText" Color="#FFFFFFFF"/>
+
+  <SolidColorBrush x:Key="BadgeBlueBg" Color="#FF0A84FF"/>
+  <SolidColorBrush x:Key="TealBrush" Color="#FF0D9488"/>
+  <SolidColorBrush x:Key="TealHover" Color="#FF14B8A6"/>
+  <SolidColorBrush x:Key="TealSoftBg" Color="#2814B8A6"/>
+  <SolidColorBrush x:Key="WarnBrush" Color="#FFF59E0B"/>
+  <SolidColorBrush x:Key="WarnSoftBg" Color="#2BF59E0B"/>
+  <SolidColorBrush x:Key="DangerBrush" Color="#FFE11D48"/>
+  <SolidColorBrush x:Key="DangerHover" Color="#FFF43F5E"/>
+  <SolidColorBrush x:Key="DangerSoftBg" Color="#28E11D48"/>
+  <SolidColorBrush x:Key="SuccessBrush" Color="#FF34D399"/>
+  <SolidColorBrush x:Key="SuccessSoftBg" Color="#2634D399"/>
+
+  <SolidColorBrush x:Key="ToggleOffBg" Color="#FF334155"/>
+  <SolidColorBrush x:Key="ToggleOnBg" Color="#FF14B8A6"/>
+  <SolidColorBrush x:Key="ToggleThumb" Color="#FFFFFFFF"/>
+
+  <SolidColorBrush x:Key="RowHoverBg" Color="#12FFFFFF"/>
+  <SolidColorBrush x:Key="RowSelectedBg" Color="#2414B8A6"/>
+  <SolidColorBrush x:Key="ComboPopupBg" Color="#FF1C2634"/>
+  <SolidColorBrush x:Key="ScrollThumb" Color="#3FFFFFFF"/>
+  <SolidColorBrush x:Key="ScrollThumbHover" Color="#66FFFFFF"/>
+
+  <SolidColorBrush x:Key="ConsoleBg" Color="#FF0B1017"/>
+  <SolidColorBrush x:Key="ConsoleText" Color="#FFE2E8F0"/>
+  <SolidColorBrush x:Key="ConsoleMuted" Color="#FF64748B"/>
+  <SolidColorBrush x:Key="ConsoleCmd" Color="#FF38BDF8"/>
+  <SolidColorBrush x:Key="ConsoleOk" Color="#FF34D399"/>
+  <SolidColorBrush x:Key="ConsoleWarn" Color="#FFFBBF24"/>
+  <SolidColorBrush x:Key="ConsoleErr" Color="#FFF87171"/>
+
+  <SolidColorBrush x:Key="WindowCloseHoverBg" Color="#FFE5484D"/>
+  <SolidColorBrush x:Key="SegActiveBg" Color="#FF2A3648"/>
+  <SolidColorBrush x:Key="SegTroughBg" Color="#FF111822"/>
+</ResourceDictionary>

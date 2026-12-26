@@ -1,0 +1,44 @@
+# Partition images & large binaries (NEVER commit to GitHub!)
+*.img
+*.img.gz
+*.img.xz
+*.bin
+*.exe
+*.dll
+*.apk
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+*.xz
+*.raw
+*.header
+
+# Keep only tiny official mtkclient DA/Loader binaries if needed?
+# Wait: mtkclient needs Loader/*.bin! Allow ONLY engine/mtkclient/Loader/** and engine/mtkclient/payloads/**!
+!engine/mtkclient/Loader/**/*.bin
+!engine/mtkclient/payloads/**/*.bin
+
+# Build outputs & caches
+bin/
+obj/
+dist/
+publish*/
+__pycache__/
+*.pyc
+*.pyo
+*.pdb
+*.user
+*.suo
+.vs/
+.vscode/
+
+# Runtime logs, state, and backups
+*.log
+.state
+backups/
+gsi_out/
+flash_progress.json
+restore_progress.json
+settings.json

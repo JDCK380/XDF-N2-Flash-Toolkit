@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>MtkClientPro</AssemblyName>
+    <RootNamespace>N2Studio</RootNamespace>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <OutputPath>..\v1.0\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <ApplicationIcon Condition="Exists('..\..\mtkclient\icon.ico')">..\..\mtkclient\icon.ico</ApplicationIcon>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Exclude removed unused generic MTK pages -->
+    <Compile Remove="Views\DaToolsView.xaml.cs;Views\LowLevelView.xaml.cs;Views\ManualView.xaml.cs" />
+    <Page Remove="Views\DaToolsView.xaml;Views\LowLevelView.xaml;Views\ManualView.xaml" />
+  </ItemGroup>
+</Project>
