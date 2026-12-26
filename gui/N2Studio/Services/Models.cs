@@ -251,19 +251,21 @@ namespace N2Studio.Services
         public static string N2PartitionsJson { get; private set; }
 
         public const string DisclaimerText =
-@"【XDF-N2 (G128N) 专用刷机工具包 — 免责声明与使用须知】
+@"【XDF-N2 (G128N) 专用刷机工具包 — 免责声明与开源许可协议】
 
-1. 适用机型限定：
+1. 开源协议（CC BY-NC-SA 4.0 + 上游 GPL-3.0）：
+   • 本工具包原创部分（N2 图形工具箱源码、刷机/还原/回锁/备份/外设修复脚本与文档）采用【知识共享 署名-非商业性使用-相同方式共享 4.0 国际许可协议 (CC BY-NC-SA 4.0)】开源；
+   • 允许自由学习、修改与二次开发，但必须清晰署名原作者（JDCK380）并保留原始仓库地址（https://github.com/JDCK380/XDF-N2-Flash-Toolkit）；
+   • 严禁将本工具包或二次开发衍生作品用于任何商业盈利、付费代刷、引流售卖、加密倒卖或捆绑收费！
+   • 内置上游引擎 mtkclient (bkerler) 仍遵循其原始 GPL-3.0 协议。
+
+2. 适用机型限定：
    本工具包仅针对新东方 XDF-N2（型号 G128N，联发科 MT6789 / MT8781V，UFS 存储，Android 12 Vendor）定制与测试，严禁直接用于其他品牌或型号设备，否则极可能导致无法开机（变砖）。
 
-2. 风险与责任自负：
-   解锁 Bootloader、修改/刷写系统分区（boot、vbmeta、super、seccfg 等）、获取 Root 权限及刷入第三方 GSI 系统均属于高风险底层操作，可能导致：
-   • 设备失去官方保修或无法接收官方 OTA 升级；
-   • 个人数据永久丢失（请务必在操作前通过「57 分区备份」备份底层分区并导出个人文件）；
-   • 若在存在非原厂镜像时强行回锁 Bootloader，设备将触发 AVB 校验拦截无法开机。
-   使用本工具包即表示您已充分理解上述风险，并自愿承担由此产生的一切后果。本工具包仅供个人合法拥有的设备学习、研究与自救还原使用，严禁用于任何违法或侵犯他人权益的用途。
+3. 风险与责任自负：
+   解锁 Bootloader、修改/刷写系统分区（boot、vbmeta、super、seccfg 等）、获取 Root 权限及刷入第三方 GSI 系统均属于高风险底层操作，可能导致失去保修、个人数据永久丢失或变砖；在存在非原厂镜像时强行回锁 Bootloader 将触发 AVB 红屏拒启。使用本工具包即表示您已充分理解并自愿承担全部风险，严禁用于任何违法用途。
 
-3. XDF-N2 硬件与操作铁律（务必遵守）：
+4. XDF-N2 硬件操作铁律（务必遵守）：
    • 全程统一流程：本工具所有 BROM/DA 操作均强制从【拔线确认关机 → 不按任何按键插入 USB 线】开始等待；
    • 单次 DA 限制：XDF-N2 的 V6 DA 单次会话仅支持一次写入/擦除操作，本工具已将多步刷机自动拆分为单步引导，请务必按弹窗提示拔线关机后再插线继续下一步；
    • 高速驱动要求：使用 Zadig 仅将 BROM 设备 (0E8D:0003) 替换为 WinUSB 驱动（速度 20~35 MB/s），切勿修改 Preloader (0E8D:2000) 原版串口驱动。";
@@ -350,6 +352,21 @@ namespace N2Studio.Services
 
         public static string FindSystemPython()
         {
+            // Prefer bundled portable Python inside the toolkit (zero user Python setup!)
+            DirectoryInfo parentGui = Directory.GetParent(GuiDir);
+            DirectoryInfo parentMtk = Directory.GetParent(MtkRoot);
+            string[] bundled =
+            {
+                Path.Combine(GuiDir, "python", "python.exe"),
+                parentGui != null ? Path.Combine(parentGui.FullName, "python", "python.exe") : "",
+                Path.Combine(MtkRoot, "python", "python.exe"),
+                parentMtk != null ? Path.Combine(parentMtk.FullName, "python", "python.exe") : ""
+            };
+            foreach (string b in bundled)
+            {
+                if (!string.IsNullOrWhiteSpace(b) && File.Exists(b)) return b;
+            }
+
             string[] candidates =
             {
                 Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Programs\Python\Python312\python.exe"),
